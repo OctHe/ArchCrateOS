@@ -174,6 +174,12 @@ ipython
 python-pip
 rust
 
+# [added] Node.js toolchain
+# [note] nodejs and npm install cspell and dsh during the build
+#        (root/customize_airootfs.sh).
+nodejs
+npm
+
 # [added] Language servers and formatters
 # [note] bear generates compile_commands.json for clangd.
 # [note] ty, ruff, bandit, and cppcheck are used by the main Neovim config.

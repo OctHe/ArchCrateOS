@@ -46,8 +46,10 @@ ArchCrate/
 ```
 
 
-Nothing is placed in `/root`. Boot configuration, getty autologin, and network
-services come from the releng defaults.
+Nothing is placed in `/root` for the live user. Build-time scripts under
+`profile/airootfs/root/` run inside the chroot and are removed before the ISO
+is packed. Boot configuration, getty autologin, and network services come from
+the releng defaults.
 
 ---
 
@@ -110,8 +112,8 @@ not a minimal list:
 
 ```text
 releng defaults: 128 packages
-[added]:          35 packages
-total:           163 packages
+[added]:          37 packages
+total:           165 packages
 ```
 
 The packages marked `[added]` at the end of the file:
@@ -141,6 +143,8 @@ luarocks
 ipython
 python-pip
 rust
+nodejs
+npm
 bear
 cppcheck
 ty
@@ -160,6 +164,9 @@ onefetch
   `clang-format`.
 - `ty`, `ruff`, `bandit`, and `cppcheck` are used by the main Neovim config;
   `pyright` remains installed for the native LSP config in `nvimini`.
+- `nodejs` and `npm` are used by
+  `profile/airootfs/root/customize_airootfs.sh` to install `cspell` and
+  `@deepseek-ai/dsh` during the build.
 - `yay` is AUR-only: pacstrap cannot install it from `packages.x86_64`, so it
   needs a separate AUR build step.
 - `mason` is the Neovim plugin `mason.nvim` (AUR), not a system package; it
@@ -324,6 +331,10 @@ bandit --version
 pyright --version
 lua-language-server --version
 stylua --version
+node --version
+npm --version
+cspell --version
+dsh --version
 ipython3 --version
 pip3 --version
 cargo --version
