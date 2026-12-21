@@ -15,7 +15,9 @@ return {
 
       vim.lsp.enable('clangd')
 
-      vim.lsp.enable('pyright')
+      vim.lsp.enable('ty')
+
+      vim.lsp.enable('ruff')
     end,
 
     keys = {
@@ -57,9 +59,11 @@ return {
         vim = { "vint" },
         sh = { "shellcheck" },
         gitcommit = { "gitlint" },
-        -- Disable lints if LSP is available
-        -- python = { "flake8" },
-        -- cpp = { "cppcheck", "cpplint", "cspell" },
+        -- Python linting: ruff runs via its LSP server; bandit via nvim-lint.
+        python = { "bandit" },
+        -- C/C++ static analysis via nvim-lint; clangd handles LSP diagnostics.
+        c = { "cppcheck" },
+        cpp = { "cppcheck" },
         -- ['*'] = { 'global linter' },
         -- ['_'] = { 'fallback linter' },
       },
@@ -173,9 +177,9 @@ function() trouble.toggle("lsp_references") end,
                     lua = { require("formatter.filetypes.lua").stylua, },
                     c = { require("formatter.filetypes.c").uncrustify, },
                     cpp = { require("formatter.filetypes.cpp").uncrustify, },
-                    python = { 
-                      require("formatter.filetypes.python").black, 
-                      require("formatter.filetypes.python").isort, 
+                    python = {
+                      require("formatter.filetypes.python").iruff,
+                      require("formatter.filetypes.python").ruff,
                     },
 
                     -- Use the special "*" filetype for defining formatter configurations on any filetype

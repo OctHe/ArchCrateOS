@@ -45,6 +45,23 @@ keymap.set("v", ">", ">gv")
 -- Terminal
 keymap.set("t", "<esc><esc>", "<c-\\><c-n>", { desc = "Enter normal mode" })
 
+-- Native LSP: pyright (no plugins).
+if vim.fn.has("nvim-0.11") == 1 then
+    vim.lsp.config("pyright", {
+        cmd = { "pyright-langserver", "--stdio" },
+        filetypes = { "python" },
+        root_markers = {
+            "pyrightconfig.json",
+            "pyproject.toml",
+            "setup.py",
+            "setup.cfg",
+            "requirements.txt",
+            ".git",
+        },
+    })
+    vim.lsp.enable("pyright")
+end
+
 -- Bootstrap mini.nvim
 local package_path = vim.fn.stdpath("data") .. '/site/'
 local minipath = package_path .. "pack/deps/start/mini.nvim"

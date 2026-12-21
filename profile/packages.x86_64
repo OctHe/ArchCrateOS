@@ -176,12 +176,16 @@ rust
 
 # [added] Language servers and formatters
 # [note] bear generates compile_commands.json for clangd.
-# [note] the black command comes from the python-black package.
+# [note] ty, ruff, bandit, and cppcheck are used by the main Neovim config.
+# [note] pyright is used by the native LSP config in nvimini.
 bear
+cppcheck
+ty
+ruff
+bandit
 pyright
 lua-language-server
 stylua
-python-black
 
 # [added] yay is AUR-only: pacstrap cannot install it from packages.x86_64.
 # [added] mason is the Neovim plugin mason.nvim (AUR), not a system package;

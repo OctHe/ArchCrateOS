@@ -110,8 +110,8 @@ not a minimal list:
 
 ```text
 releng defaults: 128 packages
-[added]:          32 packages
-total:           160 packages
+[added]:          35 packages
+total:           163 packages
 ```
 
 The packages marked `[added]` at the end of the file:
@@ -142,10 +142,13 @@ ipython
 python-pip
 rust
 bear
+cppcheck
+ty
+ruff
+bandit
 pyright
 lua-language-server
 stylua
-python-black
 git
 lazygit
 onefetch
@@ -154,7 +157,9 @@ onefetch
 - `zsh`, `iwd`, and others are already present, so they are not added again.
 - `ipython` provides the `ipython3` command, and `python-pip` provides `pip3`.
 - `rust` provides `cargo`; `gcc` provides `g++`; `clang` provides `clangd` and
-  `clang-format`; `python-black` provides `black`.
+  `clang-format`.
+- `ty`, `ruff`, `bandit`, and `cppcheck` are used by the main Neovim config;
+  `pyright` remains installed for the native LSP config in `nvimini`.
 - `yay` is AUR-only: pacstrap cannot install it from `packages.x86_64`, so it
   needs a separate AUR build step.
 - `mason` is the Neovim plugin `mason.nvim` (AUR), not a system package; it
@@ -309,13 +314,16 @@ clang --version
 clangd --version
 clang-format --version
 bear --version
+cppcheck --version
 lldb --version
 cgdb --version
 luarocks --version
+ty --version
+ruff --version
+bandit --version
 pyright --version
 lua-language-server --version
 stylua --version
-black --version
 ipython3 --version
 pip3 --version
 cargo --version
