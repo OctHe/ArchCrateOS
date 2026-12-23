@@ -136,19 +136,28 @@ zsh
 # =============================================================================
 # [added] Extra packages this project appends (not in releng by default)
 # =============================================================================
-# [added] CLI tools
+# [note] lynx and zsh are already in the releng default list, so they are not
+#        added again.
+# [added] System information and monitoring
 fastfetch
 btop
+
+# [added] Search and file tools
+tree
 fzf
-zellij
 ripgrep
-ugrep
 eza
 bat
 dust
-tree
-neovim
 yazi
+
+# [added] Terminal applications
+zellij
+neovim
+neomutt
+
+# [added] Desktop tools
+flameshot
 
 # [added] Build toolchains
 # [note] g++ is provided by the gcc package.
@@ -175,16 +184,13 @@ python-pip
 rust
 
 # [added] Node.js toolchain
-# [note] nodejs and npm install cspell and dsh during the build
-#        (root/customize_airootfs.sh).
 nodejs
 npm
 
 # [added] Language servers and formatters
 # [note] bear generates compile_commands.json for clangd.
-# [note] ty, ruff, bandit, and cppcheck are used by the main Neovim config.
-# [note] pyright is used by the native LSP config in nvimini.
 bear
+shellcheck
 cppcheck
 ty
 ruff
@@ -194,15 +200,10 @@ lua-language-server
 stylua
 
 # [added] yay is AUR-only: pacstrap cannot install it from packages.x86_64.
-# [added] mason is the Neovim plugin mason.nvim (AUR), not a system package;
-#         install it through lua/plugins/ with lazy.nvim instead.
-# [todo] add AUR/plugin steps if these are really needed.
 # yay
-# mason.nvim
 
 # [added] git is needed by zinit / lazy.nvim / mini.nvim to fetch plugins on
 # first start.
-# [note] zsh is already in the default list, so it is not added again.
 git
 lazygit
 onefetch

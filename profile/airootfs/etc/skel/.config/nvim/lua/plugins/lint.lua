@@ -56,14 +56,21 @@ return {
     opts = {
       events = { "BufWritePost", "BufReadPost", "InsertLeave" },
       linters = {
-        vim = { "vint" },
-        sh = { "shellcheck" },
-        gitcommit = { "gitlint" },
+        -- cspell checks these code and text filetypes.
+        vim = { "cspell" },
+        sh = { "shellcheck", "cspell" },
+        gitcommit = { "cspell" },
         -- Python linting: ruff runs via its LSP server; bandit via nvim-lint.
-        python = { "bandit" },
+        python = { "bandit", "cspell" },
         -- C/C++ static analysis via nvim-lint; clangd handles LSP diagnostics.
-        c = { "cppcheck" },
-        cpp = { "cppcheck" },
+        c = { "cppcheck", "cspell" },
+        cpp = { "cppcheck", "cspell" },
+        lua = { "cspell" },
+        markdown = { "cspell" },
+        text = { "cspell" },
+        yaml = { "cspell" },
+        json = { "cspell" },
+        toml = { "cspell" },
         -- ['*'] = { 'global linter' },
         -- ['_'] = { 'fallback linter' },
       },
